@@ -1,0 +1,28 @@
+{
+  "description": "Empty user-authored holdout template. Add unseen synthetic cases only after the rules are frozen.",
+  "target_count": {
+    "scam": 10,
+    "legitimate": 5
+  },
+  "fill_instructions": [
+    "Use mock data only; never paste real private messages or personal information.",
+    "Include English, Hindi, Telugu, and romanized Hindi or Telugu where possible.",
+    "Label actual as scam or legitimate; label scam class and expected_message_verdict.",
+    "Use hard_negative for challenging legitimate cases and expected_link_verdict only when relevant.",
+    "Do not change the rules engine after anyone has viewed results from this holdout set."
+  ],
+  "case_schema": {
+    "id": "H01",
+    "actual": "scam | legitimate",
+    "class": "taxonomy class for scams; null for legitimate cases",
+    "language": "en | hi | te",
+    "script": "Latin | Devanagari | Telugu | romanized-Hindi | romanized-Telugu | mixed",
+    "text": "",
+    "expected_message_verdict": "dangerous | suspicious | no_warning_signs",
+    "expected_link_verdict": null,
+    "hard_negative": false,
+    "mock": true,
+    "native_speaker_review": "not-needed | needs-native-speaker-review | reviewed"
+  },
+  "cases": []
+}

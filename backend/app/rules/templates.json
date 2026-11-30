@@ -1,0 +1,15 @@
+{
+  "en": {
+    "no_warning_signs": "No warning signs found. Still never share your OTP or PIN.",
+    "dangerous_apk": "An APK sent in a message can steal information. Do not install or open it."
+  },
+  "hi": {
+    "review": "Needs native-speaker review before the demo.",
+    "no_warning_signs": "कोई चेतावनी संकेत नहीं मिले। फिर भी अपना OTP या PIN कभी साझा न करें।"
+  },
+  "te": {
+    "review": "Needs native-speaker review before the demo.",
+    "no_warning_signs": "హెచ్చరిక సంకేతాలు కనిపించలేదు. అయినా మీ OTP లేదా PIN ఎప్పుడూ పంచుకోకండి."
+  }
+}
+

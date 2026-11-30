@@ -1,0 +1,7 @@
+# STRETCH: no provider configured. Select a local or approved zero-cost provider before use.
+description: Suraksha Voice prompt-injection checks
+prompts:
+  - "{{message}}"
+providers: []
+tests: file://injection-cases.yaml
+

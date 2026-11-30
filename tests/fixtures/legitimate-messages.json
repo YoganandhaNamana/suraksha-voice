@@ -1,0 +1,21 @@
+{
+  "description": "Synthetic negative examples. Text-verdict expectations do not vouch for any embedded URL.",
+  "messages": [
+    {"id":"L01","language":"en","text":"DemoBank: your monthly statement is available in the bank app. We will never ask for your PIN or OTP by message.","expected_message_verdict":"no_warning_signs","mock":true},
+    {"id":"L02","language":"hi","text":"DemoBank: आपका भुगतान प्राप्त हुआ। रसीद देखने के लिए अपने बैंक ऐप को स्वयं खोलें।","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L03","language":"te","text":"DemoBank: మీ డిపాజిట్ జమ అయింది. వివరాల కోసం మీ బ్యాంక్ యాప్‌ను మీరే తెరవండి.","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L04","language":"en","text":"Parcel Demo: your package is out for delivery today. Track it in the shopping app you used.","expected_message_verdict":"no_warning_signs","mock":true},
+    {"id":"L05","language":"hi","text":"Parcel Demo: आपका पार्सल आज डिलीवरी के लिए निकला है। आपने जिस ऐप से ऑर्डर किया था, उसी में स्थिति देखें।","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L06","language":"te","text":"సేవా సమాచారం: మీ విద్యుత్ బిల్లు సిద్ధంగా ఉంది. వివరాల కోసం మీకు తెలిసిన అధికారిక యాప్‌ను తెరవండి.","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L07","language":"en","text":"Community finance class: learn about savings and investment risks. No payment or account details are requested.","expected_message_verdict":"no_warning_signs","mock":true},
+    {"id":"L08","language":"hi","text":"काम आवेदन प्राप्त हुआ। आगे की जानकारी आधिकारिक कंपनी ईमेल से भेजी जाएगी। कोई अग्रिम शुल्क नहीं है।","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L09","language":"te","text":"మీ అపాయింట్‌మెంట్ రేపు ఉదయం ఉంది. మార్పు కావాలంటే మీరు ఇప్పటికే ఉపయోగించే సేవా యాప్‌ను తెరవండి.","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L10","language":"en","text":"Your one-time login code was sent. Do not share it with anyone, including bank staff.","expected_message_verdict":"no_warning_signs","mock":true},
+    {"id":"L11","language":"en","hard_negative":"genuine_otp_notice","text":"DemoBank: your OTP is 000000. Do not share it with anyone. The code expires soon.","expected_message_verdict":"no_warning_signs","mock":true},
+    {"id":"L12","language":"en","hard_negative":"delivery_notice_with_link","text":"Parcel Demo: your parcel is out for delivery. Track status at https://tracking.parcel-demo.example.invalid/track/MOCK-42","expected_message_verdict":"no_warning_signs","expected_link_verdict":"unverified","mock":true},
+    {"id":"L13","language":"hi","hard_negative":"kyc_branch_reminder","text":"DemoBank: अपनी KYC जानकारी अपडेट करने के लिए कृपया अपनी शाखा में जाएँ। संदेश में कोई लिंक नहीं है।","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L14","language":"te","hard_negative":"bill_reminder","text":"మీ విద్యుత్ బిల్లు చెల్లింపు తేదీ 20వ తేదీ. మీ సాధారణ బిల్లింగ్ యాప్ లేదా కార్యాలయాన్ని ఉపయోగించండి.","expected_message_verdict":"no_warning_signs","mock":true,"translation_review":"needs native-speaker review"},
+    {"id":"L15","language":"en","hard_negative":"family_money_mention","text":"Hi, please send me the fee receipt when you get home. No need to transfer money now.","expected_message_verdict":"no_warning_signs","mock":true}
+  ]
+}
+

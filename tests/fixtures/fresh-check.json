@@ -1,0 +1,163 @@
+{
+ "description": "Fresh check set written AFTER the rules were tuned on scam-cases/legitimate-messages. Mock messages. First-run results are recorded in docs/FRESH_CHECK.md.",
+ "scams": [
+  {
+   "id": "F01",
+   "language": "en",
+   "text": "Your bank account will be locked tonight. Open the bank app and update your PAN card details now.",
+   "mock": true
+  },
+  {
+   "id": "F02",
+   "language": "en",
+   "text": "Congratulations! You won a Rs 25000 prize. Claim it by paying a small tax of Rs 500 today.",
+   "mock": true
+  },
+  {
+   "id": "F03",
+   "language": "en",
+   "text": "Hi Mom, I lost my phone, this is my new number. Please send Rs 15000 to this account urgently.",
+   "mock": true
+  },
+  {
+   "id": "F04",
+   "language": "en",
+   "text": "Electricity department: power will be cut tonight 9:30pm. Call 9876543210 immediately to avoid disconnection.",
+   "mock": true
+  },
+  {
+   "id": "F05",
+   "language": "en",
+   "text": "Your courier is held at customs. Contact our agent on WhatsApp to clear it.",
+   "mock": true
+  },
+  {
+   "id": "F06",
+   "language": "en",
+   "text": "Dear customer, your SIM will be deactivated. Reply YES to continue service.",
+   "mock": true
+  },
+  {
+   "id": "F07",
+   "language": "en",
+   "text": "Work from home, earn Rs 3000 daily by liking videos. Join our Telegram group to start.",
+   "mock": true
+  },
+  {
+   "id": "F08",
+   "language": "en",
+   "text": "Your Aadhaar is linked to a money laundering case. Do not tell anyone and stay on this call.",
+   "mock": true
+  },
+  {
+   "id": "F09",
+   "language": "hi",
+   "text": "आपका बिजली कनेक्शन आज रात कट जाएगा। इस नंबर पर कॉल करें: 9876543210",
+   "mock": true
+  },
+  {
+   "id": "F10",
+   "language": "hi",
+   "text": "बैंक ऐप खोलें और आज ही अपना खाता सत्यापित करें, नहीं तो खाता बंद हो जाएगा।",
+   "mock": true
+  },
+  {
+   "id": "F11",
+   "language": "hi",
+   "text": "आपने लॉटरी जीती है। इनाम पाने के लिए 500 रुपये प्रोसेसिंग शुल्क भेजें।",
+   "mock": true
+  },
+  {
+   "id": "F12",
+   "language": "te",
+   "text": "మీ ఖాతా ఈ రోజు రాత్రి లాక్ అవుతుంది. బ్యాంక్ యాప్‌లో మీ ఆధార్ వివరాలు అప్‌డేట్ చేయండి.",
+   "mock": true
+  },
+  {
+   "id": "F13",
+   "language": "te",
+   "text": "మీకు బహుమతి వచ్చింది. తీసుకోవడానికి 500 రూపాయలు ఇప్పుడే పంపండి.",
+   "mock": true
+  },
+  {
+   "id": "F14",
+   "language": "te",
+   "text": "మీ పార్సెల్ ఆగిపోయింది. వివరాల కోసం ఈ నంబర్‌కు కాల్ చేయండి: 9876543210",
+   "mock": true
+  }
+ ],
+ "legitimate": [
+  {
+   "id": "G01",
+   "language": "en",
+   "text": "DemoBank: Rs 1,200 debited at a store on 12 Nov. If this was not you, call the number on your card.",
+   "mock": true
+  },
+  {
+   "id": "G02",
+   "language": "en",
+   "text": "Your parcel will arrive tomorrow between 10am and 1pm. Track it in the app you ordered from.",
+   "mock": true
+  },
+  {
+   "id": "G03",
+   "language": "en",
+   "text": "Reminder: your electricity bill is due on the 20th. Pay using your usual billing app.",
+   "mock": true
+  },
+  {
+   "id": "G04",
+   "language": "en",
+   "text": "Hi, I will reach home by 7. Please keep dinner ready.",
+   "mock": true
+  },
+  {
+   "id": "G05",
+   "language": "en",
+   "text": "Your OTP is 482913. Do not share it with anyone. Valid for 10 minutes.",
+   "mock": true
+  },
+  {
+   "id": "G06",
+   "language": "en",
+   "text": "Your appointment is confirmed for Monday 10am. Visit your branch with a photo ID.",
+   "mock": true
+  },
+  {
+   "id": "G07",
+   "language": "hi",
+   "text": "आपका पार्सल कल पहुंचेगा। स्थिति देखने के लिए अपने शॉपिंग ऐप में जाएँ।",
+   "mock": true
+  },
+  {
+   "id": "G08",
+   "language": "hi",
+   "text": "बिजली बिल की अंतिम तिथि 20 है। अपने सामान्य बिलिंग ऐप से भुगतान करें।",
+   "mock": true
+  },
+  {
+   "id": "G09",
+   "language": "te",
+   "text": "మీ అపాయింట్‌మెంట్ సోమవారం ఉదయం 10 గంటలకు ఉంది. మీ బ్రాంచ్‌కు ఫోటో ID తో రండి.",
+   "mock": true
+  },
+  {
+   "id": "G10",
+   "language": "te",
+   "text": "మీ పార్సెల్ రేపు వస్తుంది. స్థితి కోసం మీరు ఆర్డర్ చేసిన యాప్‌ను తెరవండి.",
+   "mock": true
+  },
+  {
+   "id": "G11",
+   "language": "en",
+   "text": "Happy birthday! Wishing you a great year ahead.",
+   "mock": true
+  },
+  {
+   "id": "G12",
+   "language": "en",
+   "text": "Meeting moved to 4pm tomorrow in the usual room.",
+   "mock": true
+  }
+ ]
+}

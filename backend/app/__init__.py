@@ -1,0 +1,2 @@
+"""Suraksha Voice backend scaffold."""
+
