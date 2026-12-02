@@ -29,3 +29,11 @@ The 14 scam and 12 legitimate messages were written after the first tuning pass 
 - A real bank message that mentions KYC or an update is flagged even when genuine.
 - A scam that avoids every cue word and points to a real-looking app could still pass. "No warning signs" is not proof a message is genuine.
 - Hindi and Telugu wording needs native-speaker review.
+
+## Scam-type hints (Call Guard)
+
+`frontend/src/pipeline/scam-type.js` guesses the kind of scam from cue words, on the device. Its 12 tests in `tests/frontend/scam-type.test.mjs` (run with `npm test` in `frontend`) were written by the same people who wrote the cue lists, so they show the code works as intended, not how well it works on real calls. It has not been tested on real call audio, accents or noisy speech. Treat it as a hint, never proof.
+
+## Conversation engine (Talk to Suraksha)
+
+`frontend/src/pipeline/triage.js` reads a described situation (actor, channel, what was asked, what was already done) from cue words in English, Hindi and Telugu, in native script or English letters, then asks at most two questions before advising. Its 18 tests (`npm test` in `frontend`) were written by the same people who wrote the cue lists, so they show it works as designed, not how well it understands real speech. Voices depend on the device: if no Hindi or Telugu voice is installed, answers are shown as text and the app says so.

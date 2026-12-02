@@ -46,7 +46,7 @@ export default function GuardianAlert({ category = "suspicious" }) {
   const threat = category.replaceAll("_", " ");
   const body = `I received a message that may involve ${threat}. Please call me so we can verify it. I have not shared the message.`;
   const smsHref = number ? `sms:${encodeURIComponent(number)}?body=${encodeURIComponent(body)}` : "";
-  return <section aria-labelledby="guardian-heading">
+  return <section className="glass card" aria-labelledby="guardian-heading">
     <h2 id="guardian-heading">Ask a trusted person to call</h2>
     <p>The number stays in this browser on this device. It is never sent to the checker and you can delete it.</p>
     <form onSubmit={saveContact} className="contact-form">

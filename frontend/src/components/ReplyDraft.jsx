@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { recognizeSpeech, speechRecognitionAvailable } from "../services/speech.js";
 import { redactBeforeSend } from "../pipeline/input.js";
 import { DEFAULT_REPLY } from "../i18n/safety-copy.js";
 
 // Draft only: nothing is ever sent. The user speaks or types, reviews, then
 // copies or shares the text themselves. Secrets are masked before display.
-export default function ReplyDraft({ language = "en" }) {
-  const [draft, setDraft] = useState("");
+export default function ReplyDraft({ language = "en", suggested = "" }) {
+  const [draft, setDraft] = useState(suggested);
   const [listening, setListening] = useState(false);
   const [notice, setNotice] = useState("");
+
+  // A new result brings a new suggested reply. The user can still speak or edit their own.
+  useEffect(() => { setDraft(suggested); }, [suggested]);
 
   function setSafeDraft(text) {
     const clean = redactBeforeSend(text);
@@ -46,15 +49,15 @@ export default function ReplyDraft({ language = "en" }) {
     } catch { /* user cancelled or share unavailable */ }
   }
 
-  return <section aria-labelledby="reply-heading">
-    <h2 id="reply-heading">Optional: speak a reply</h2>
-    <p>You do not need to reply to a suspicious message. If you want to, say it here and review the draft.</p>
+  return <section className="glass card" aria-labelledby="reply-heading">
+    <h2 id="reply-heading">Suggested reply</h2>
+    <p>The safest choice is not to reply, and to block and report. If you want to answer, use this draft or speak your own, then review it.</p>
     <div className="button-row">
       <button type="button" disabled={listening || !speechRecognitionAvailable()} onClick={speakReply}>
         {listening ? "Listening…" : "Speak your reply"}
       </button>
-      <button type="button" className="secondary" onClick={() => { setDraft(DEFAULT_REPLY[language] || DEFAULT_REPLY.en); setNotice(""); }}>
-        Use a safe reply
+      <button type="button" className="secondary" onClick={() => { setDraft(suggested || DEFAULT_REPLY[language] || DEFAULT_REPLY.en); setNotice(""); }}>
+        Use suggested reply
       </button>
     </div>
     {draft && <>
