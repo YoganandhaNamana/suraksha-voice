@@ -24,6 +24,15 @@ Open http://localhost:5173. The first build needs an internet connection to down
 - (Earlier) Talk mode: hands-free conversation. Say a message or "I lost money" and the app answers by voice, then listens again until you say stop.
 - See docs/FRESH_CHECK.md for honest before/after numbers, including what this version still gets wrong.
 
+## Run it as one container, or put it online
+
+```
+docker build -t suraksha-voice .
+docker run -p 7860:7860 suraksha-voice
+```
+
+Then open http://localhost:7860. The same Dockerfile deploys to a free Hugging Face Docker Space. See docs/DEPLOY.md.
+
 ## MVP flow
 
 1. Read the consent notice. Checking sends redacted message text to the local API. Android Chrome speech recognition may process audio through Google; typing and pasting remain available.
