@@ -259,3 +259,22 @@ h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
 .voice-row label { color: var(--muted); font-size: 0.9rem; }
 .voice-row select { flex: 1 1 10rem; min-width: 0; min-height: 2.6rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 0.7rem; background: rgba(2, 8, 20, 0.8); color: var(--text); font: inherit; }
 .browser-note { margin: 0 0 1rem; }
+
+/* ---- link checker ---- */
+.link-bar { display: flex; gap: 0.6rem; }
+.link-bar input { flex: 1 1 auto; min-width: 0; min-height: 3.2rem; padding: 0.6rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(2, 8, 20, 0.6); color: var(--text); font: 1rem ui-monospace, "Cascadia Code", Consolas, monospace; }
+.link-bar input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25); }
+.link-bar button { border-radius: 999px !important; padding-inline: 1.4rem !important; }
+.link-result { --tone: var(--blue); margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--tone) 9%, transparent); }
+.link-dangerous { --tone: var(--red); }
+.link-suspicious { --tone: var(--amber); }
+.link-unverified { --tone: var(--blue); }
+.link-looks_official { --tone: var(--green); }
+.link-invalid { --tone: var(--muted); }
+.link-result h3 { margin: 0.1rem 0 0; color: var(--tone); font-size: 1.25rem; }
+.link-result h4 { margin: 0.8rem 0 0.3rem; color: var(--cyan); font: 700 0.78rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.link-result .eyebrow { color: var(--muted); word-break: break-all; }
+@media (max-width: 40rem) { .link-bar { flex-direction: column; } }
+
+.link-hero { margin-bottom: 1.4rem; }
+.small-text { font-size: 0.9rem; }

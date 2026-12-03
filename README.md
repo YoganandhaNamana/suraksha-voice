@@ -18,6 +18,8 @@ Open http://localhost:5173. The first build needs an internet connection to down
 - Big language buttons, a demo scam message button, and a tap-to-call 1930 link.
 - Call Guard bubble: put a call on speaker and it listens through the microphone, hints at the scam type (for example fake police or "digital arrest") and tells you to hang up. Audio is never saved. A website cannot record phone-call audio directly.
 - "Already facing a cybercrime?" chooser with step-by-step guidance and one-tap 1930, in English, Hindi and Telugu.
+- Link checker bar: paste a link and see if it looks fake, with reasons, in your language. It never opens the link and works on the device (docs/LINK_CHECK.md).
+- Natural Hindi and Telugu voices: pre-recorded clips with a browser-voice fallback (docs/VOICES.md).
 - Scrolling cyber-safety tips panel.
 - Fuller answers: after every check the app says why a message was flagged, what to do now, and offers a suggested reply, spoken aloud (a switch turns the audio off).
 - Talk to Suraksha: describe what happened in your own words, by voice or typing, in Telugu, Hindi, English or a mix (also English letters like "bank nundi call vachindi"). It asks one or two questions, then answers in your language with what to do now, what not to do, and where to report. Hands-free mode keeps listening after each answer. Voice picker chooses the most natural installed voice for the language.

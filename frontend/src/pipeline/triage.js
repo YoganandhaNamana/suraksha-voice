@@ -33,7 +33,7 @@ const ASKS = {
   pin: /\b(pin|cvv|cvc|password|passcode)\b|पिन|पासवर्ड|పిన్|పాస్‌వర్డ్/i,
   account: /\b(account (number|no\.?|details)|acc(ount)? ?no|bank details|banking details|card (number|details)|expiry|ifsc|khata ?(number|no))\b|खाता (नंबर|संख्या|की जानकारी)|अकाउंट (नंबर|डिटेल)|कार्ड (नंबर|डिटेल)|ఖాతా (నంబర్|సంఖ్య|వివరాలు)|అకౌంట్ (నంబర్|డీటెయిల్స్)|కార్డ్ (నంబర్|వివరాలు)/i,
   id: /\b(aadhaar|aadhar|pan( card| number)?|passport|voter id)\b|आधार|पैन|ఆధార్|పాన్/i,
-  money: /\b(send|transfer|pay|deposit|fee|charges?|recharge)\b.{0,25}\b(money|rs\.?|rupees|amount|fee|charges?|now|today)\b|\b(money|rupees|amount)\b.{0,15}\b(send|transfer|pay|deposit)\b|paise (bhej|do|jama)|dabbu (pampu|ivvu)|पैसे (भेज|दे|जमा)|रुपये (भेज|जमा)|ट्रांसफर कर|డబ్బు (పంపు|ఇవ్వ)|చెల్లించ|ట్రాన్స్‌ఫర్/i,
+  money: /\b(ask(s|ed|ing)?|demand(s|ed|ing)?|want(s|ed)?|need(s|ed)?|request(s|ed|ing)?)\b.{0,20}\b(money|payment|rupees|amount|fees?|funds?|deposit|transfer)\b|\b(money|payment|rupees|amount|fees?)\b.{0,12}\b(asking|demand\w*|requested)\b|(paise|paisa|money|dabbu) (maang|mang|kavali|adig\w*)|पैसे? (माँग|मांग)|డబ్బు (అడ|కావాలి|ఇవ్వమ)|\b(send|transfer|pay|deposit|fee|charges?|recharge)\b.{0,25}\b(money|rs\.?|rupees|amount|fee|charges?|now|today)\b|\b(money|rupees|amount)\b.{0,15}\b(send|transfer|pay|deposit)\b|paise (bhej|do|jama)|dabbu (pampu|ivvu)|पैसे (भेज|दे|जमा)|रुपये (भेज|जमा)|ट्रांसफर कर|డబ్బు (పంపు|ఇవ్వ)|చెల్లించ|ట్రాన్స్‌ఫర్/i,
   install: /\b(install|download|apk|anydesk|teamviewer)\b|इंस्टॉल|डाउनलोड|ఇన్‌స్టాల్|డౌన్‌లోడ్/i,
   click: /\bclick\b|क्लिक|క్లిక్/i,
 };
@@ -249,7 +249,7 @@ function buildResult(state, lang) {
   const donts = [...new Set(avoid)].slice(0, 4).map((key) => pick(AVOID[key], lang));
   const headline = SECTION(sev, lang);
   const understood = describe(facts, lang);
-  const spoken = [headline, understood && `${SECTION("understood", lang)} ${understood}${stop(lang)}`, steps[0], steps[1], donts[0], SECTION("reportLine", lang)].filter(Boolean).join(" ");
+  const spoken = [headline, steps[0], steps[1], donts[0], SECTION("reportLine", lang)].filter(Boolean).join(" ");
   const options = [];
   if (!did.includes("shared") && !did.includes("sent_money")) { options.push(option("esc_shared", lang), option("esc_sent", lang)); }
   options.push(option("guide", lang), option("reset", lang));
@@ -275,12 +275,12 @@ function respond(state, lang, firstTime) {
   if (facts.asks.length === 0 && !state.asked.ask) {
     state.asked.ask = true; state.pending = "ask";
     const text = `${lead}${heard}${SECTION("qAsk", lang)}`;
-    return { state, message: { text, spoken: text, options: ["ask_otp", "ask_account", "ask_money", "ask_install", "ask_id", "ask_none"].map((id) => option(id, lang)) } };
+    return { state, message: { text, spoken: `${lead}${SECTION("qAsk", lang)}`, options: ["ask_otp", "ask_account", "ask_money", "ask_install", "ask_id", "ask_none"].map((id) => option(id, lang)) } };
   }
   if (facts.did.length === 0 && !state.asked.did) {
     state.asked.did = true; state.pending = "did";
     const text = `${lead}${heard}${SECTION("qDid", lang)}`;
-    return { state, message: { text, spoken: text, options: ["did_shared", "did_sent_money", "did_clicked", "did_none"].map((id) => option(id, lang)) } };
+    return { state, message: { text, spoken: `${lead}${SECTION("qDid", lang)}`, options: ["did_shared", "did_sent_money", "did_clicked", "did_none"].map((id) => option(id, lang)) } };
   }
   state.pending = null; state.done = true;
   return { state, message: buildResult(state, lang) };
@@ -315,3 +315,12 @@ export function answer(state, optionId, lang = "en") {
 }
 
 export const starterText = (id, lang) => pick(STARTER_TEXT[id], lang);
+
+// Every string this module can speak, for pre-recording natural voices. Keep in sync: a test checks it.
+export function spokenCatalog(lang) {
+  const out = [];
+  for (const key of ["thanks", "open", "qAsk", "qDid", "urgent", "high", "caution", "reportLine"]) out.push(TEXT[key][lang]);
+  for (const entry of Object.values(STEP)) out.push(entry[lang]);
+  for (const entry of Object.values(AVOID)) out.push(entry[lang]);
+  return out;
+}

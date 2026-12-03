@@ -1,4 +1,4 @@
-import { GUIDE_ORDER, getGuide } from "../i18n/crime-guides.js";
+import { GUIDE_ORDER, getGuide, guideSpoken } from "../i18n/crime-guides.js";
 import { ui } from "../i18n/ui-copy.js";
 import { speakExplanation, speechSynthesisAvailable } from "../pipeline/voice-output.js";
 
@@ -9,7 +9,7 @@ export default function CrimeHelp({ language = "en", selected, onSelect }) {
 
   function readAloud() {
     if (!guide) return;
-    speakExplanation(`${guide.label}. ${guide.steps.join(" ")}`, language).catch(() => {});
+    speakExplanation(guideSpoken(selected, language), language).catch(() => {});
   }
 
   return (

@@ -224,3 +224,9 @@ export function getGuide(id, language = "en") {
   const copy = entry[language] || entry.en;
   return { id, icon: entry.icon, label: copy.label, steps: copy.steps };
 }
+
+// What "Read aloud" speaks for a guide. One place, so the pre-recorded voices cover exactly these sentences.
+export function guideSpoken(id, language = "en") {
+  const guide = getGuide(id, language);
+  return guide ? `${guide.label}. ${guide.steps.join(" ")}` : "";
+}

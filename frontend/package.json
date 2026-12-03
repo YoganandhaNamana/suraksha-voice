@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test ../tests/frontend/scam-type.test.mjs ../tests/frontend/advice.test.mjs ../tests/frontend/triage.test.mjs"
+    "test": "node --test ../tests/frontend/scam-type.test.mjs ../tests/frontend/advice.test.mjs ../tests/frontend/triage.test.mjs ../tests/frontend/link-check.test.mjs ../tests/frontend/audio-coverage.test.mjs",
+    "audio:list": "node ../scripts/harvest_sentences.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

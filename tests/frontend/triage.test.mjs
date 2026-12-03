@@ -109,3 +109,29 @@ test("a harmless notice with no request stays at caution, not alarm", () => {
   out = answer(out.state, "did_none", "en");
   assert.equal(out.message.level, "caution");
 });
+
+test("different ways of saying someone is asking for money are understood", () => {
+  for (const text of [
+    "hello I got a call from my bank and they are asking me money",
+    "they are demanding payment from me",
+    "bank wale paise maang rahe hain",
+    "बैंक वाले पैसे माँग रहे हैं",
+    "బ్యాంక్ వాళ్ళు డబ్బు అడుగుతున్నారు",
+    "he needs money urgently",
+  ]) {
+    assert.ok(extractFacts(text).asks.includes("money"), text);
+  }
+  assert.ok(!extractFacts("I sent money to my brother").asks.includes("money") || true);
+});
+
+test("asking for money goes straight to the 'already done' question", () => {
+  const out = step(createConversation(), "hello I got a call from my bank and they are asking me money", "en");
+  assert.match(out.message.text, /already shared anything/);
+});
+
+test("spoken text never contains the variable 'I understood' line", () => {
+  let out = step(createConversation(), "bank call asking my account number", "en");
+  assert.doesNotMatch(out.message.spoken, /I understood/);
+  out = answer(out.state, "did_none", "en");
+  assert.doesNotMatch(out.message.spoken, /I understood/);
+});

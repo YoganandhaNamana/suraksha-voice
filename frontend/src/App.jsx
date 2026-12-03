@@ -10,6 +10,7 @@ import CrimeHelp from "./components/CrimeHelp.jsx";
 import CallGuard from "./components/CallGuard.jsx";
 import AdvicePanel from "./components/AdvicePanel.jsx";
 import Assistant from "./components/Assistant.jsx";
+import LinkCheck from "./components/LinkCheck.jsx";
 import { buildAdvice, buildHelpAdvice, detectHelpIntent } from "./pipeline/advice.js";
 import { analyzePreparedInput } from "./pipeline/analysis.js";
 import { prepareSharedText } from "./pipeline/input.js";
@@ -149,6 +150,8 @@ export default function App() {
         <li>Links never opened</li>
         <li>Rules only, no cloud AI</li>
       </ul>
+
+      <div className="link-hero"><LinkCheck language={language} speakEnabled={speakAnswers} /></div>
 
       <div className="layout">
         <div className="col">
