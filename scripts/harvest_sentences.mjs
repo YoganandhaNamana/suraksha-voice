@@ -8,6 +8,7 @@ import { linkSpokenCatalog } from "../frontend/src/i18n/link-copy.js";
 import { GUIDE_ORDER, guideSpoken } from "../frontend/src/i18n/crime-guides.js";
 import { ASSISTANT_UI } from "../frontend/src/i18n/assistant-copy.js";
 import { splitSentences } from "../frontend/src/pipeline/sentences.js";
+import { PLAYBOOK_ORDER, playbookSpoken } from "../frontend/src/i18n/playbook.js";
 
 const LANGS = ["en", "hi", "te"];
 const engine = readFileSync(new URL("../backend/app/rules/engine.py", import.meta.url), "utf8");
@@ -33,9 +34,12 @@ for (const lang of LANGS) {
   for (const result of results) for (const text of SAMPLES) lines.push(buildAdvice({ result, text, language: lang }).spoken);
   lines.push(...spokenCatalog(lang), ...linkSpokenCatalog(lang));
   for (const id of GUIDE_ORDER) lines.push(guideSpoken(id, lang));
+  for (const id of PLAYBOOK_ORDER) lines.push(playbookSpoken(id, lang));
   const ui = ASSISTANT_UI[lang];
   lines.push(ui.hello, ui.bye, ui.sample);
   out[lang] = [...new Set(lines.flatMap((line) => splitSentences(line)))].sort();
 }
-writeFileSync(new URL("../frontend/audio-sentences.json", import.meta.url), JSON.stringify(out, null, 1) + "\n", "utf8");
+const json = JSON.stringify(out, null, 1) + "\n";
+writeFileSync(new URL("../frontend/audio-sentences.json", import.meta.url), json, "utf8");
+writeFileSync(new URL("../backend/app/data/audio-sentences.json", import.meta.url), json, "utf8"); // the live server only speaks sentences from this list
 for (const lang of LANGS) console.log(lang, out[lang].length, "sentences,", out[lang].join(" ").length, "characters");

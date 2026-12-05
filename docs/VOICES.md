@@ -31,8 +31,14 @@ python scripts\generate_audio.py
 ```
 `npm test` fails if a spoken sentence is missing from the list, so a missing recording is caught early.
 
+## Live online voice (no recording step needed)
+If a sentence has no recorded clip, the app asks the server for it (`/api/v1/tts`, using `edge-tts`). Only sentences from the fixed list in
+`backend/app/data/audio-sentences.json` can be spoken, so it cannot be used as a general text-to-speech service. Answers are cached on the server.
+If the voice service is blocked or down, the app tries twice, then falls back to the browser voice and, if there is none, shows text and says so.
+The "Test voice" button in the conversation panel says which kind of voice actually played.
+
 ## How it behaves
-For each sentence the app plays the recorded clip if it exists, otherwise the best installed browser voice, otherwise it shows the
+For each sentence the app plays the recorded clip if it exists, otherwise the live online voice, otherwise the best installed browser voice, otherwise it shows the
 text and says no voice is available. Nothing is sent anywhere when playing.
 
 ## Voice source and terms

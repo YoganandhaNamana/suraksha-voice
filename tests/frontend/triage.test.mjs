@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractFacts, createConversation, step, answer } from "../../frontend/src/pipeline/triage.js";
+import { extractFacts, createConversation, step, answer, looksLikeStory } from "../../frontend/src/pipeline/triage.js";
 import { detectLanguage } from "../../frontend/src/pipeline/lang.js";
 
 test("English: bank call asking for account number", () => {
@@ -134,4 +134,9 @@ test("spoken text never contains the variable 'I understood' line", () => {
   assert.doesNotMatch(out.message.spoken, /I understood/);
   out = answer(out.state, "did_none", "en");
   assert.doesNotMatch(out.message.spoken, /I understood/);
+});
+
+test("stories and forwarded messages are told apart", () => {
+  for (const story of ["I got a call from my bank", "mujhe bank se call aaya", "నాకు బ్యాంక్ నుంచి కాల్ వచ్చింది", "मुझे बैंक से कॉल आया है", "they are asking me money and my son is in trouble"]) assert.ok(looksLikeStory(story), story);
+  for (const message of ["DemoBank KYC expires today. Reply with your OTP to keep the account active.", "Congratulations! You have won a prize. Click the link to claim.", "Your parcel is held. Pay Rs 50 at the link."]) assert.ok(!looksLikeStory(message), message);
 });

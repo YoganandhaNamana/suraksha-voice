@@ -14,7 +14,7 @@ export default function CrimeHelp({ language = "en", selected, onSelect }) {
 
   return (
     <section className="glass card" aria-labelledby="help-heading">
-      <h2 id="help-heading"><span className="step">4</span> {copy.helpTitle}</h2>
+      <h2 id="help-heading"><span className="step">3</span> {copy.helpTitle}</h2>
       <p className="muted">{copy.helpHint}</p>
       <div className="type-grid" role="group" aria-label={copy.helpTitle}>
         {GUIDE_ORDER.map((id) => {

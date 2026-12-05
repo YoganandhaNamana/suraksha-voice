@@ -1,22 +1,33 @@
-// Spoken output with an actual voice chosen for the language (not just a language label),
-// sentence-by-sentence pacing so it sounds less robotic, and honest errors when no voice exists.
+// Spoken output. For each sentence it tries, in order: a recorded clip, the live server voice, then the
+// best installed browser voice. Sentence-by-sentence pacing sounds less robotic. If nothing can speak,
+// the caller gets an honest error and the answer stays on screen as text.
 import { splitSentences as cutSentences } from "./sentences.js";
 
 const CODES = { en: ["en-in", "en"], hi: ["hi-in", "hi"], te: ["te-in", "te"] };
 const NAMES = { en: "English", hi: "Hindi", te: "Telugu" };
 const GOOD = /natural|neural|online|wavenet|google|swara|madhur|shruti|mohan|neerja|prabhat|heera|hemant|kalpana|ravi/i;
+const CLIP_TIMEOUT_MS = 15000;
 const preferred = {};
+const audioCache = new Map();
 let token = 0;
+let currentAudio = null;
+let serverFailures = 0; // after two failures in a row the live server voice is skipped for this visit
+let manifestPromise = null;
 
 const hasSynthesis = () => Boolean(typeof window !== "undefined" && window.speechSynthesis && window.SpeechSynthesisUtterance);
+const hasAudio = () => typeof window !== "undefined" && typeof window.Audio !== "undefined";
+const serverVoiceEnabled = () => hasAudio() && serverFailures < 2;
+const serverUrl = (language, sentence) => `/api/v1/tts?lang=${language}&text=${encodeURIComponent(sentence)}`;
 
-// True when the app can make sound in any way: recorded clips or the browser's own voices.
+// True when the app can make sound in any way.
 export function speechSynthesisAvailable() {
-  return hasSynthesis() || Boolean(typeof window !== "undefined" && window.Audio);
+  return hasSynthesis() || hasAudio();
 }
 
-// Pre-recorded natural voices (made once with scripts/generate_audio.py) live in /audio/manifest.json.
-let manifestPromise = null;
+export const languageName = (language) => NAMES[language] || NAMES.en;
+export const splitSentences = cutSentences;
+
+// ---- pre-recorded clips (made once with scripts/generate_audio.py) ----
 export function loadManifest() {
   if (!manifestPromise) {
     manifestPromise = fetch("/audio/manifest.json")
@@ -26,64 +37,68 @@ export function loadManifest() {
   }
   return manifestPromise;
 }
+
 export async function recordedVoiceAvailable(language = "en") {
   const manifest = await loadManifest();
   return Object.keys(manifest[language] || {}).length > 0;
 }
-let currentAudio = null;
-function playClip(file) {
+
+function getAudio(url) {
+  if (!audioCache.has(url)) {
+    const audio = new Audio(url);
+    audio.preload = "auto";
+    audioCache.set(url, audio);
+  }
+  return audioCache.get(url);
+}
+
+function playUrl(url) {
   return new Promise((resolve, reject) => {
-    const audio = new Audio("/audio/" + file);
+    const audio = getAudio(url);
     currentAudio = audio;
-    audio.onended = resolve;
-    audio.onerror = () => reject(new Error("clip failed"));
-    audio.play().catch(reject);
+    const done = (fn, value) => { clearTimeout(timer); audioCache.delete(url); fn(value); };
+    const timer = setTimeout(() => { try { audio.pause(); } catch { /* ignore */ } done(reject, new Error("timeout")); }, CLIP_TIMEOUT_MS);
+    audio.onended = () => done(resolve);
+    audio.onerror = () => done(reject, new Error("clip failed"));
+    try { audio.currentTime = 0; } catch { /* not loaded yet */ }
+    Promise.resolve(audio.play()).catch((error) => done(reject, error));
   });
 }
+
+// ---- browser voices ----
+const score = (voice) => (GOOD.test(voice.name) ? 3 : 0) + (voice.localService === false ? 1 : 0);
 
 export function voicesFor(language = "en") {
   if (!hasSynthesis()) return [];
   const codes = CODES[language] || CODES.en;
   const all = window.speechSynthesis.getVoices?.() || [];
-  const exact = all.filter((voice) => (voice.lang || "").toLowerCase().replace("_", "-") === codes[0]);
-  const loose = all.filter((voice) => (voice.lang || "").toLowerCase().replace("_", "-").startsWith(codes[1]));
+  const normal = (voice) => (voice.lang || "").toLowerCase().replace("_", "-");
+  const exact = all.filter((voice) => normal(voice) === codes[0]);
+  const loose = all.filter((voice) => normal(voice).startsWith(codes[1]));
   const list = exact.length ? [...exact, ...loose.filter((voice) => !exact.includes(voice))] : loose;
   return list.sort((a, b) => score(b) - score(a));
 }
 
-const score = (voice) => (GOOD.test(voice.name) ? 3 : 0) + (voice.localService === false ? 1 : 0);
-
 export function pickVoice(language = "en") {
   const list = voicesFor(language);
-  const chosen = list.find((voice) => voice.voiceURI === preferred[language]);
-  return chosen || list[0] || null;
+  return list.find((voice) => voice.voiceURI === preferred[language]) || list[0] || null;
 }
 
 export function setPreferredVoice(language, voiceURI) {
   if (voiceURI) preferred[language] = voiceURI; else delete preferred[language];
 }
 
-export const languageName = (language) => NAMES[language] || NAMES.en;
-
 // Voices load late in Chrome; resolve once they are listed (or after a short wait).
+let voicesWaited = false; // wait for late-loading voices only once, so a device with none is not slowed down every time
 export function voicesReady() {
   if (!hasSynthesis()) return Promise.resolve([]);
   const have = window.speechSynthesis.getVoices();
-  if (have.length) return Promise.resolve(have);
+  if (have.length || voicesWaited) return Promise.resolve(have);
   return new Promise((resolve) => {
-    const done = () => resolve(window.speechSynthesis.getVoices());
+    const done = () => { voicesWaited = true; resolve(window.speechSynthesis.getVoices()); };
     window.speechSynthesis.addEventListener?.("voiceschanged", done, { once: true });
-    setTimeout(done, 1500);
+    setTimeout(done, 1200);
   });
-}
-
-export const splitSentences = cutSentences;
-
-export function stopSpeaking() {
-  token += 1;
-  try { currentAudio?.pause(); } catch { /* already stopped */ }
-  currentAudio = null;
-  if (hasSynthesis()) window.speechSynthesis.cancel();
 }
 
 function speakWithVoice(sentence, voice, language) {
@@ -99,25 +114,41 @@ function speakWithVoice(sentence, voice, language) {
   });
 }
 
-// Speaks sentence by sentence. A recorded natural clip is used when one exists; otherwise the best
-// installed browser voice. If neither exists for Hindi or Telugu the caller gets an honest error.
+export function stopSpeaking() {
+  token += 1;
+  try { currentAudio?.pause(); } catch { /* already stopped */ }
+  currentAudio = null;
+  if (hasSynthesis()) window.speechSynthesis.cancel();
+}
+
+// Returns { sources } listing which kinds of voice were used: "recorded", "server", "browser".
 export async function speakExplanation(text, language = "en") {
   if (!speechSynthesisAvailable()) throw new Error("Spoken output is unavailable. Read the on-screen explanation.");
   const [manifest] = await Promise.all([loadManifest(), voicesReady()]);
   const clips = manifest[language] || {};
   const sentences = cutSentences(text);
   const voice = hasSynthesis() ? pickVoice(language) : null;
-  if (!sentences.some((sentence) => clips[sentence]) && !voice && language !== "en") {
-    throw new Error(`No ${languageName(language)} voice is available on this device, so the answer is shown as text. Try Chrome on an Android phone, or install a ${languageName(language)} voice in your system settings.`);
-  }
   stopSpeaking();
   const mine = ++token;
-  for (const sentence of sentences) {
-    if (mine !== token) return;
-    const clip = clips[sentence];
-    if (clip) {
-      try { await playClip(clip); continue; } catch { /* fall back to the browser voice below */ }
+  const sources = new Set();
+  for (let index = 0; index < sentences.length; index += 1) {
+    if (mine !== token) return { sources };
+    const sentence = sentences[index];
+    const next = sentences[index + 1];
+    if (next && !clips[next] && serverVoiceEnabled()) getAudio(serverUrl(language, next)); // warm up the next sentence
+    if (clips[sentence]) {
+      try { await playUrl("/audio/" + clips[sentence]); sources.add("recorded"); continue; } catch { /* try the next option */ }
     }
-    if (hasSynthesis() && (voice || language === "en")) await speakWithVoice(sentence, voice, language);
+    if (serverVoiceEnabled()) {
+      try { await playUrl(serverUrl(language, sentence)); serverFailures = 0; sources.add("server"); continue; }
+      catch { serverFailures += 1; }
+    }
+    if (hasSynthesis() && (voice || language === "en")) { await speakWithVoice(sentence, voice, language); sources.add("browser"); }
   }
+  if (!sources.size) {
+    throw new Error(language === "en"
+      ? "Spoken output is unavailable right now. Read the on-screen explanation."
+      : `No ${languageName(language)} voice could be played on this device, so the answer is shown as text. Try Chrome on an Android phone, or ask whoever runs this site to record the voices (docs/VOICES.md).`);
+  }
+  return { sources };
 }

@@ -324,3 +324,8 @@ export function spokenCatalog(lang) {
   for (const entry of Object.values(AVOID)) out.push(entry[lang]);
   return out;
 }
+
+// People describe what happened to THEM ("I got a call...") but paste or read a forwarded message as it is.
+// A message gets the full message check; a story gets the question-and-answer conversation.
+const STORY = /\b(i|i'm|i've|i'd|my|me|mine|we|our|mujhe|mujhko|maine|mera|meri|mere|hamare|naaku|naku|nenu|naa)\b|मुझे|मैंने|मैं|मेरा|मेरी|मेरे|हमें|నాకు|నేను|నా |నాకు/i;
+export const looksLikeStory = (text) => STORY.test(String(text ?? ""));

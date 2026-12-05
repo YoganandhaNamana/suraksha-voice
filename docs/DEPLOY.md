@@ -40,3 +40,12 @@ Run the app locally, then use a Cloudflare quick tunnel (`cloudflared tunnel --u
 - Open the live link once a day so the Space does not sleep.
 - Do not put keys in the repo. The app needs none.
 - Keep the GitHub repo public.
+
+## Optional settings (environment variables on the host)
+
+| Name | What it does |
+|---|---|
+| `SAFE_BROWSING_API_KEY` | Turns on the optional "Also ask Google Safe Browsing" button in the link checker. Free for non-commercial use. |
+| `TTS_CACHE_DIR` | Where the live online voice caches audio. Defaults to the system temp folder. |
+
+The app works with none of them set.

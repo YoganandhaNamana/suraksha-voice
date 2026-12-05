@@ -30,19 +30,8 @@ PREFERRED = {"en": ["en-IN-NeerjaNeural"], "hi": ["hi-IN-SwaraNeural"], "te": ["
 LOCALE = {"en": "en-IN", "hi": "hi-IN", "te": "te-IN"}
 RATE = "-4%"
 CONCURRENCY = 4
-ACRONYMS = ["OTP", "CVV", "UPI", "KYC", "APK", "SMS", "QR", "CBI", "PAN", "IFSC", "UIDAI", "RBI", "NPCI", "TRAI", "ATM", "IP", "DHL", "SBI", "HDFC", "ICICI", "PNB", "NPCI", "BHIM"]
-
-
-def speakable(text: str) -> str:
-    """Makes the text easier to say well. The app still looks the clip up by the ORIGINAL sentence."""
-    out = text.replace("cybercrime.gov.in", "cybercrime dot gov dot in")
-    for word in sorted(set(ACRONYMS), key=len, reverse=True):
-        out = re.sub(rf"(?<![A-Za-z]){word}(?![A-Za-z])", " ".join(word), out)
-    return out.replace("1930", "1 9 3 0")
-
-
-def clip_name(lang: str, sentence: str) -> str:
-    return f"{lang}/" + hashlib.sha1(f"{lang}|{sentence}".encode("utf-8")).hexdigest()[:16] + ".mp3"
+sys.path.insert(0, str(ROOT / "backend"))
+from app.tts import clip_name, speakable  # noqa: E402  (same text handling as the live server)
 
 
 async def choose_voice(edge_tts, lang: str) -> str | None:

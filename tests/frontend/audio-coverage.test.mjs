@@ -9,6 +9,7 @@ import { checkLink } from "../../frontend/src/pipeline/link-check.js";
 import { explainLink } from "../../frontend/src/i18n/link-copy.js";
 import { GUIDE_ORDER, guideSpoken } from "../../frontend/src/i18n/crime-guides.js";
 import { splitSentences } from "../../frontend/src/pipeline/sentences.js";
+import { PLAYBOOK_ORDER, playbookSpoken } from "../../frontend/src/i18n/playbook.js";
 
 const list = JSON.parse(readFileSync(new URL("../../frontend/audio-sentences.json", import.meta.url), "utf8"));
 const sets = Object.fromEntries(Object.entries(list).map(([lang, items]) => [lang, new Set(items)]));
@@ -51,6 +52,10 @@ for (const lang of ["en", "hi", "te"]) {
     for (const url of ["http://sbi-kyc-update.xyz/login", "https://hdfcbnak.com", "https://bit.ly/abc", "https://www.onlinesbi.sbi/", "https://example.com/a.apk", "https://www.myfriendsbakery.in", "https://sbi.gov.in", "hello", "https://facebook-login.top/x"]) {
       assert.deepEqual(missing(lang, explainLink(checkLink(url), lang).spoken), [], url);
     }
+  });
+
+  test(`playbook cards are all recorded (${lang})`, () => {
+    for (const id of PLAYBOOK_ORDER) assert.deepEqual(missing(lang, playbookSpoken(id, lang)), [], id);
   });
 
   test(`guides are all recorded (${lang})`, () => {
