@@ -7,6 +7,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.routes import router
 
+APP_VERSION = "10"  # keep in step with APP_VERSION in frontend/src/version.js
+
 
 class SinglePageApp(StaticFiles):
     """Serves the built web app. Unknown paths fall back to index.html (like the nginx setup in
@@ -31,8 +33,15 @@ def create_app(static_dir: str | None = None) -> FastAPI:
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
-        if request.url.path.startswith("/api/"):
+        path = request.url.path
+        if path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "no-store")
+        elif path.startswith("/assets/"):
+            response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")  # file names change with every build
+        elif path.startswith("/audio/"):
+            response.headers.setdefault("Cache-Control", "public, max-age=86400")
+        else:
+            response.headers["Cache-Control"] = "no-cache"  # the page and service worker are re-checked every visit, so updates show up
         return response
 
     application.include_router(router)

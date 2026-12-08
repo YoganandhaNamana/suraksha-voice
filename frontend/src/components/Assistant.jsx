@@ -12,7 +12,7 @@ import { ASSISTANT_UI as UI } from "../i18n/assistant-copy.js";
 const MAX_SILENT_TURNS = 3;
 const FATAL = /blocked|could not connect|No microphone/i;
 
-export default function Assistant({ language = "en", consented, speakEnabled, onSpeakEnabledChange, demoText, sharedText, onOpenGuide, onCheckText }) {
+export default function Assistant({ language = "en", consented, micStatus, speakEnabled, onSpeakEnabledChange, demoText, sharedText, onOpenGuide, onCheckText }) {
   const t = UI[language] || UI.en;
   const [log, setLog] = useState([]);
   const [input, setInput] = useState("");
@@ -136,6 +136,7 @@ export default function Assistant({ language = "en", consented, speakEnabled, on
         <button type="button" className="secondary" onClick={newChat} disabled={!log.length}>{t.reset}</button>
       </div>
       {!consented && <p className="voice-notice">{t.needConsent}</p>}
+      {micStatus === "denied" && <p className="voice-notice">{t.micBlocked}</p>}
       {phase !== "idle" && <p className="talk-phase" role="status">{t[phase]}</p>}
       {notice && <p className="voice-notice" role="status">{notice}</p>}
 

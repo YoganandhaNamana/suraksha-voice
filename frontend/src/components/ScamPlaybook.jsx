@@ -33,7 +33,7 @@ export default function ScamPlaybook({ language = "en", speakEnabled = true }) {
   }
 
   return (
-    <section className="glass card playbook" aria-labelledby="playbook-heading" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <section className="glass card playbook tilt" aria-labelledby="playbook-heading" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <h2 id="playbook-heading">🎭 {t.title}</h2>
       <div className="playbook-card" aria-live="polite">
         <p className="playbook-label"><span aria-hidden="true">{card.icon}</span> {card.label}</p>

@@ -163,3 +163,26 @@ export function checkLink(raw) {
 
 export const LINK_BRANDS = BRANDS.map((brand) => brand.name);
 export const LINK_RISKY_TLDS = [...RISKY_TLDS];
+
+// ---- combining the layers into one risk reading ----
+// points: address check + page check (+ Google list). 0 points is a calm reading, 5 or more is "likely fake".
+export function combineRisk(address, scan = null, listed = false) {
+  if (address.status === "invalid") return { status: "invalid", points: 0, percent: 0 };
+  const content = scan && scan.ok ? scan.score : 0;
+  const certificate = scan && !scan.ok && scan.reason === "certificate_problem" ? 2 : 0;
+  const points = address.score + content + certificate + (listed ? 8 : 0);
+  let status = "unverified";
+  if (listed || points >= 5) status = "dangerous";
+  else if (points >= 2) status = "suspicious";
+  else if (address.status === "looks_official") status = "looks_official";
+  let percent = Math.round(100 * (1 - Math.exp(-points / 5)));
+  if (status === "looks_official") percent = Math.min(percent, 4);
+  return { status, points, percent: Math.max(percent, 4) };
+}
+
+// Which group each address signal belongs to, for the breakdown view.
+export const DIMENSIONS = {
+  shape: ["ip_address_host", "at_symbol", "punycode_host", "non_ascii_host", "long_url", "double_slash_path", "non_standard_port", "https_word_in_host", "hyphens_in_host", "many_subdomains", "http_not_https"],
+  where: ["url_shortener", "risky_tld", "free_hosting", "google_form", "apk_download"],
+  who: ["brand_in_fake_domain", "brand_lookalike", "login_words", "official_domain", "gov_domain", "no_flags"],
+};

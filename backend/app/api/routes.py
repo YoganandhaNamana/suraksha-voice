@@ -1,11 +1,12 @@
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app import tts
-from app.links import safe_browsing
+from app.links import page_scan, safe_browsing
+from app.security.rate_limit import RateLimitConfig, SlidingLimiter
 
 from app.rules.engine import evaluate
 from app.security.redaction import redact_text
@@ -60,3 +61,27 @@ async def speak_sentence(lang: Literal["en", "hi", "te"], text: str = Query(min_
     except tts.Unavailable:
         raise HTTPException(status_code=503, detail="voice service unavailable")
     return FileResponse(path, media_type="audio/mpeg", headers={"Cache-Control": "public, max-age=604800"})
+
+
+_scan_limiter = SlidingLimiter(RateLimitConfig.from_environment().links_per_minute)
+
+
+def _client_key(request: Request) -> str:
+    # Behind a host such as Render the LAST address in X-Forwarded-For is the one the host added.
+    forwarded = request.headers.get("x-forwarded-for", "")
+    return forwarded.split(",")[-1].strip() or (request.client.host if request.client else "unknown")
+
+
+@router.get("/api/v1/version")
+def version() -> dict[str, str]:
+    from app.main import APP_VERSION
+
+    return {"version": APP_VERSION}
+
+
+@router.post("/api/v1/link-scan")
+async def link_scan(request: LinkRequest, http: Request) -> dict[str, object]:
+    """Opt-in page check: opens the page once, safely, without running its code. See app/links/page_scan.py."""
+    if not _scan_limiter.allow(_client_key(http)):
+        raise HTTPException(status_code=429, detail="too many page checks, try again in a minute")
+    return await page_scan.scan(request.url)

@@ -3,7 +3,7 @@ import { ui } from "../i18n/ui-copy.js";
 import { speakExplanation, speechSynthesisAvailable } from "../pipeline/voice-output.js";
 
 // "What happened to you?" chooser. Everything here is static guidance, nothing is sent anywhere.
-export default function CrimeHelp({ language = "en", selected, onSelect }) {
+export default function CrimeHelp({ language = "en", selected, onSelect, bare = false }) {
   const copy = ui(language);
   const guide = selected ? getGuide(selected, language) : null;
 
@@ -12,9 +12,10 @@ export default function CrimeHelp({ language = "en", selected, onSelect }) {
     speakExplanation(guideSpoken(selected, language), language).catch(() => {});
   }
 
+  const Wrapper = bare ? "div" : "section";
   return (
-    <section className="glass card" aria-labelledby="help-heading">
-      <h2 id="help-heading"><span className="step">3</span> {copy.helpTitle}</h2>
+    <Wrapper className={bare ? "" : "glass card"} aria-labelledby={bare ? undefined : "help-heading"}>
+      {!bare && <h2 id="help-heading"><span className="step">3</span> {copy.helpTitle}</h2>}
       <p className="muted">{copy.helpHint}</p>
       <div className="type-grid" role="group" aria-label={copy.helpTitle}>
         {GUIDE_ORDER.map((id) => {
@@ -39,6 +40,6 @@ export default function CrimeHelp({ language = "en", selected, onSelect }) {
           </div>
         </div>
       )}
-    </section>
+    </Wrapper>
   );
 }

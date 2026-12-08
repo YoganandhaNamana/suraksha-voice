@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test ../tests/frontend/scam-type.test.mjs ../tests/frontend/advice.test.mjs ../tests/frontend/triage.test.mjs ../tests/frontend/link-check.test.mjs ../tests/frontend/audio-coverage.test.mjs",
+    "test": "node --test ../tests/frontend/scam-type.test.mjs ../tests/frontend/advice.test.mjs ../tests/frontend/triage.test.mjs ../tests/frontend/link-check.test.mjs ../tests/frontend/audio-coverage.test.mjs ../tests/frontend/settings-and-risk.test.mjs",
     "audio:list": "node ../scripts/harvest_sentences.mjs"
   },
   "dependencies": {
