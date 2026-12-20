@@ -2,6 +2,12 @@
 
 Suraksha Voice is a voice-first prototype for checking a suspicious message before acting. It redacts common secrets on the device, sends the remaining text to a local rules API, and shows a cautious next step. Guardian messages open as drafts for the user to review.
 
+**Live demo:** https://suraksha-voice-1.onrender.com/
+
+**Demo video:** https://youtu.be/veHOzZaeGZ8
+
+**Status:** early prototype. Free hosting may take up to a minute to wake on the first load.
+
 ## Run the prototype
 
 Install Docker Desktop with Docker Compose, then from this folder run:
