@@ -7,6 +7,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import {Audio} from "@remotion/media";
+import {staticFile} from "remotion";
 
 type Props = { liveUrl: string };
 
@@ -49,4 +51,4 @@ const Status = ({liveUrl}: Props) => { const frame = useCurrentFrame(); return <
 
 const Outro = ({liveUrl}: Props) => { const frame = useCurrentFrame(); return <AbsoluteFill style={{...sceneStyle, justifyContent: "center", alignItems: "center", textAlign: "center"}}><div style={{opacity: fade(frame), transform: `translateY(${rise(frame)}px)`}}><div style={{fontSize: 80, fontWeight: 900}}>Before you tap, check.</div><div style={{fontSize: 32, color: colors.muted, marginTop: 24}}>Try the prototype and help us make digital safety easier to hear and understand.</div><div style={{fontSize: 28, color: colors.mint, fontWeight: 800, marginTop: 40}}>{liveUrl}</div><div style={{fontSize: 20, color: colors.muted, marginTop: 34}}>Suraksha Voice · MIT-licensed · early prototype</div></div></AbsoluteFill>; };
 
-export const SurakshaVoiceExplainer: React.FC<Props> = ({liveUrl}) => { const {fps} = useVideoConfig(); return <AbsoluteFill style={{background: "#07111f"}}><Sequence durationInFrames={5 * fps}><Hook /></Sequence><Sequence from={5 * fps} durationInFrames={5 * fps}><Problem /></Sequence><Sequence from={10 * fps} durationInFrames={6 * fps}><Flow /></Sequence><Sequence from={16 * fps} durationInFrames={10 * fps}><Shields /></Sequence><Sequence from={26 * fps} durationInFrames={7 * fps}><Voice /></Sequence><Sequence from={33 * fps} durationInFrames={7 * fps}><Guardrails /></Sequence><Sequence from={40 * fps} durationInFrames={7 * fps}><Status liveUrl={liveUrl} /></Sequence><Sequence from={47 * fps} durationInFrames={7 * fps}><Outro liveUrl={liveUrl} /></Sequence></AbsoluteFill>; };
+export const SurakshaVoiceExplainer: React.FC<Props> = ({liveUrl}) => { const {fps} = useVideoConfig(); return <AbsoluteFill style={{background: "#07111f"}}><Audio src={staticFile("suraksha-voiceover.mp3")} volume={1} /><Sequence durationInFrames={5 * fps}><Hook /></Sequence><Sequence from={5 * fps} durationInFrames={5 * fps}><Problem /></Sequence><Sequence from={10 * fps} durationInFrames={6 * fps}><Flow /></Sequence><Sequence from={16 * fps} durationInFrames={10 * fps}><Shields /></Sequence><Sequence from={26 * fps} durationInFrames={7 * fps}><Voice /></Sequence><Sequence from={33 * fps} durationInFrames={7 * fps}><Guardrails /></Sequence><Sequence from={40 * fps} durationInFrames={7 * fps}><Status liveUrl={liveUrl} /></Sequence><Sequence from={47 * fps} durationInFrames={11 * fps}><Outro liveUrl={liveUrl} /></Sequence></AbsoluteFill>; };

@@ -1,0 +1,9 @@
+Before you tap, pause. Suraksha Voice is a voice-first scam checker for messages, links, and calls in English, Hindi, and Telugu.
+
+Speak, type, or paste a message. Get a cautious explanation, then choose the next safe step yourself.
+
+Message triage recognizes common scam patterns. Link Shield inspects an address without opening it. Mobile Number Shield explains suspicious caller numbers without calling them safe.
+
+The app does not automatically send messages or open links. A quiet result is never proof that something is genuine.
+
+Suraksha Voice is MIT-licensed and maintained as an early open-source prototype. Before you tap, check. Try the prototype and help make digital safety easier to understand.
