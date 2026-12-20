@@ -4,6 +4,8 @@ Suraksha Voice is a voice-first prototype for checking a suspicious message befo
 
 **Live demo:** https://suraksha-voice-1.onrender.com/
 
+**Demo video:** https://youtu.be/veHOzZaeGZ8
+
 **Status:** early prototype. Free hosting may take up to a minute to wake on the first load.
 
 ## Run the prototype
