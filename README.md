@@ -20,6 +20,7 @@ Open http://localhost:5173. The first build needs an internet connection to down
 - "Already facing a cybercrime?" chooser with step-by-step guidance and one-tap 1930, in English, Hindi and Telugu.
 - Opening page: language, theme, a single "I agree", microphone permission and a voice check happen once. After "Enter" nothing asks again. Your choices are remembered only on your device.
 - Interactive look: bento layout, drifting dot-network background that follows the pointer, dark and light themes, animated risk gauge.
+- Mobile Number Shield (version 11): check a caller's number and what they said, on the device. Knows India's 1600, 1601 and 140 series, flags foreign and fake-looking numbers, and never calls a number safe. See docs/PROTECTION_PLAN.md.
 - Link Shield: our own phishing-link checker in three layers (address on the device, optional safe page check on the server, optional Google list). See docs/LINK_CHECK.md and docs/DESIGN.md.
 - "Lost money?" help button opens the cybercrime guide in a side sheet.
 - A "new version available" banner and no-cache headers, so deployments show up.

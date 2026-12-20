@@ -1,0 +1,32 @@
+# OPTIONAL. Makes GitHub check that your live site really updated after every push.
+# How to add it (no command line needed):
+#   1. On github.com open your repository, then Add file -> Create new file.
+#   2. Name it exactly:  .github/workflows/verify-live.yml
+#   3. Paste this whole file, change SITE below to your Render address, and Commit.
+# After each push, open the "Actions" tab: a green tick means the live site now runs the new version,
+# a red cross means Render did not update (check Render -> Events).
+name: Verify live site updated
+on:
+  push:
+    branches: [main]
+env:
+  SITE: https://suraksha-voice-1.onrender.com
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version in this commit
+        id: want
+        run: echo "version=$(grep -oP 'APP_VERSION = "\K[0-9]+' backend/app/main.py)" >> "$GITHUB_OUTPUT"
+      - name: Wait for the live site to report that version (up to 15 minutes)
+        run: |
+          want="${{ steps.want.outputs.version }}"
+          for i in $(seq 1 30); do
+            got=$(curl -fsS -m 30 "$SITE/api/v1/version" | grep -oP '"version":"\K[0-9]+' || true)
+            echo "attempt $i: live=$got want=$want"
+            if [ "$got" = "$want" ]; then echo "Live site is on version $want"; exit 0; fi
+            sleep 30
+          done
+          echo "The live site did not reach version $want. Check Render -> Events."
+          exit 1

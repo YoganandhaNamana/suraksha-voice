@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { buildAdvice } from "../frontend/src/pipeline/advice.js";
 import { spokenCatalog } from "../frontend/src/pipeline/triage.js";
 import { linkSpokenCatalog } from "../frontend/src/i18n/link-copy.js";
+import { numberSpokenCatalog } from "../frontend/src/i18n/number-copy.js";
 import { GUIDE_ORDER, guideSpoken } from "../frontend/src/i18n/crime-guides.js";
 import { ASSISTANT_UI } from "../frontend/src/i18n/assistant-copy.js";
 import { splitSentences } from "../frontend/src/pipeline/sentences.js";
@@ -32,7 +33,7 @@ const out = {};
 for (const lang of LANGS) {
   const lines = [];
   for (const result of results) for (const text of SAMPLES) lines.push(buildAdvice({ result, text, language: lang }).spoken);
-  lines.push(...spokenCatalog(lang), ...linkSpokenCatalog(lang));
+  lines.push(...spokenCatalog(lang), ...linkSpokenCatalog(lang), ...numberSpokenCatalog(lang));
   for (const id of GUIDE_ORDER) lines.push(guideSpoken(id, lang));
   for (const id of PLAYBOOK_ORDER) lines.push(playbookSpoken(id, lang));
   const ui = ASSISTANT_UI[lang];

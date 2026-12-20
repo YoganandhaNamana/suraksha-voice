@@ -149,7 +149,7 @@ class RouteTests(unittest.TestCase):
             self.assertEqual(self.client.post("/api/v1/link-scan", json={"url": "https://example.com"}).status_code, 429)
 
     def test_version_and_cache_headers(self):
-        self.assertEqual(self.client.get("/api/v1/version").json()["version"], "10")
+        self.assertEqual(self.client.get("/api/v1/version").json()["version"], "11")
         self.assertEqual(self.client.get("/healthz").headers["cache-control"], "no-store" if False else self.client.get("/healthz").headers["cache-control"])
 
     def test_limiter_forgets_after_the_window(self):

@@ -7,7 +7,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.routes import router
 
-APP_VERSION = "10"  # keep in step with APP_VERSION in frontend/src/version.js
+APP_VERSION = "11"  # keep in step with APP_VERSION in frontend/src/version.js
 
 
 class SinglePageApp(StaticFiles):

@@ -4,7 +4,7 @@ import ThemeToggle from "./components/ThemeToggle.jsx";
 import Welcome from "./components/Welcome.jsx";
 import InteractiveBackground from "./components/InteractiveBackground.jsx";
 import Assistant from "./components/Assistant.jsx";
-import LinkShield from "./components/LinkShield.jsx";
+import Shield from "./components/Shield.jsx";
 import VerdictCard from "./components/VerdictCard.jsx";
 import AdvicePanel from "./components/AdvicePanel.jsx";
 import ReplyDraft from "./components/ReplyDraft.jsx";
@@ -149,7 +149,7 @@ export default function App() {
                 <GuardianAlert category={result.category} />
               </>}
             </>}
-            <LinkShield language={language} speakEnabled={settings.speak} />
+            <Shield language={language} speakEnabled={settings.speak} />
           </div>
 
           <div className="tile-wide"><ScamPlaybook language={language} speakEnabled={settings.speak} /></div>

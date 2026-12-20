@@ -7,6 +7,8 @@ import { buildAdvice } from "../../frontend/src/pipeline/advice.js";
 import { createConversation, step, answer } from "../../frontend/src/pipeline/triage.js";
 import { checkLink } from "../../frontend/src/pipeline/link-check.js";
 import { explainLink } from "../../frontend/src/i18n/link-copy.js";
+import { checkNumber, CONTEXTS } from "../../frontend/src/pipeline/number-check.js";
+import { explainNumber } from "../../frontend/src/i18n/number-copy.js";
 import { GUIDE_ORDER, guideSpoken } from "../../frontend/src/i18n/crime-guides.js";
 import { splitSentences } from "../../frontend/src/pipeline/sentences.js";
 import { PLAYBOOK_ORDER, playbookSpoken } from "../../frontend/src/i18n/playbook.js";
@@ -52,6 +54,28 @@ for (const lang of ["en", "hi", "te"]) {
     for (const url of ["http://sbi-kyc-update.xyz/login", "https://hdfcbnak.com", "https://bit.ly/abc", "https://www.onlinesbi.sbi/", "https://example.com/a.apk", "https://www.myfriendsbakery.in", "https://sbi.gov.in", "hello", "https://facebook-login.top/x"]) {
       assert.deepEqual(missing(lang, explainLink(checkLink(url), lang).spoken), [], url);
     }
+  });
+
+  test(`link shield answers with page findings are all recorded (${lang})`, () => {
+    const codes = ["form_posts_elsewhere", "password_over_http", "asks_secret_fields", "hidden_iframe", "many_iframes", "obfuscated_script", "hidden_page_content", "right_click_blocked", "status_bar_trick", "popup_window", "reads_cookies", "meta_refresh_elsewhere", "script_redirect", "placeholder_links", "many_outside_scripts"];
+    for (const url of ["http://sbi-kyc-update.xyz/login", "https://www.myfriendsbakery.in", "https://www.onlinesbi.sbi/"]) {
+      for (const code of codes) {
+        const scan = { ok: true, score: 3, findings: [{ code, weight: 3, detail: "x.example" }] };
+        assert.deepEqual(missing(lang, explainLink(checkLink(url), lang, scan).spoken), [], `${url} ${code}`);
+      }
+      for (const code of ["brand_title_mismatch", "copied_icon"]) {
+        const scan = { ok: true, score: 3, findings: [{ code, weight: 3, detail: "SBI" }] };
+        assert.deepEqual(missing(lang, explainLink(checkLink(url), lang, scan).spoken), [], `${url} ${code}`);
+      }
+      assert.deepEqual(missing(lang, explainLink(checkLink(url), lang, { ok: false, reason: "certificate_problem" }).spoken), [], url);
+      assert.deepEqual(missing(lang, explainLink(checkLink(url), lang, { ok: true, score: 0, findings: [] }).spoken), [], url);
+    }
+  });
+
+  test(`number shield answers are all recorded (${lang})`, () => {
+    const numbers = ["9876512345", "+91 98765 123", "9999999999", "+92 300 1234567", "+999 1234567890", "1600123456", "1601234567", "1409876543", "18001234567", "04012345678", "1930", "hello"];
+    const sets = [[], ...CONTEXTS.map((c) => [c]), ["claims_bank", "asks_otp"], ["claims_police", "video_call", "asks_money", "urgent_threat"]];
+    for (const number of numbers) for (const picked of sets) assert.deepEqual(missing(lang, explainNumber(checkNumber(number, picked), lang).spoken), [], `${number} ${picked}`);
   });
 
   test(`playbook cards are all recorded (${lang})`, () => {

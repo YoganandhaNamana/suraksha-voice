@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Gauge from "./Gauge.jsx";
 import { checkLink, DIMENSIONS } from "../pipeline/link-check.js";
 import { explainLink, scanFailureText, LINK_PRIVACY } from "../i18n/link-copy.js";
 import { speakExplanation, speechSynthesisAvailable } from "../pipeline/voice-output.js";
@@ -19,34 +20,6 @@ const REP = {
   hi: { listed: (x) => `Google की Safe Browsing सूची इस लिंक को संभावित खतरनाक बताती है (${x})। इसे न खोलें।`, clear: "यह लिंक Google की Safe Browsing सूची में नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित है।", failed: "अभी Google की सूची तक नहीं पहुँच पाए।", credit: "Advisory provided by Google", threats: { SOCIAL_ENGINEERING: "फिशिंग या धोखे वाली साइट", MALWARE: "हानिकारक सॉफ़्टवेयर", UNWANTED_SOFTWARE: "अनचाहा सॉफ़्टवेयर", POTENTIALLY_HARMFUL_APPLICATION: "हानिकारक ऐप", UNKNOWN: "असुरक्षित" } },
   te: { listed: (x) => `Google Safe Browsing జాబితా ఈ లింక్‌ను ప్రమాదకరమైనదిగా అనుమానిస్తోంది (${x}). దీన్ని తెరవవద్దు.`, clear: "ఈ లింక్ Google Safe Browsing జాబితాలో లేదు. అంటే ఇది సురక్షితమని కాదు.", failed: "ప్రస్తుతం Google జాబితాను చేరుకోలేకపోయాం.", credit: "Advisory provided by Google", threats: { SOCIAL_ENGINEERING: "ఫిషింగ్ లేదా మోసపు సైట్", MALWARE: "హానికర సాఫ్ట్‌వేర్", UNWANTED_SOFTWARE: "అవాంఛిత సాఫ్ట్‌వేర్", POTENTIALLY_HARMFUL_APPLICATION: "హానికర యాప్", UNKNOWN: "అసురక్షితం" } },
 };
-const ICON = { dangerous: "⛔", suspicious: "⚠️", unverified: "🔎", looks_official: "✅", invalid: "❔" };
-const CIRCLE = 2 * Math.PI * 52;
-
-function Gauge({ percent, status }) {
-  const [shown, setShown] = useState(0);
-  const from = useRef(0);
-  useEffect(() => {
-    const start = performance.now(), begin = from.current, change = percent - begin;
-    let raf;
-    const tick = (now) => {
-      const k = Math.min(1, (now - start) / 700);
-      const eased = 1 - Math.pow(1 - k, 3);
-      setShown(Math.round(begin + change * eased));
-      if (k < 1) raf = requestAnimationFrame(tick); else from.current = percent;
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [percent]);
-  return (
-    <svg className={"gauge gauge-" + status} viewBox="0 0 120 120" role="img" aria-label={`${percent}%`}>
-      <circle className="gauge-track" cx="60" cy="60" r="52" />
-      <circle className="gauge-bar" cx="60" cy="60" r="52" strokeDasharray={CIRCLE} strokeDashoffset={CIRCLE * (1 - percent / 100)} />
-      <text x="60" y="58" textAnchor="middle" className="gauge-num">{shown}%</text>
-      <text x="60" y="78" textAnchor="middle" className="gauge-icon">{ICON[status]}</text>
-    </svg>
-  );
-}
-
 export default function LinkShield({ language = "en", speakEnabled = true }) {
   const t = UI[language] || UI.en;
   const r = REP[language] || REP.en;
@@ -124,8 +97,7 @@ export default function LinkShield({ language = "en", speakEnabled = true }) {
   const layerText = (state, device) => ({ idle: t.notYet, loading: "…", done: device ? t.onDevice : t.done, failed: t.failed }[state]);
 
   return (
-    <section className="tile tile-link glass-solid" aria-labelledby="shield-heading">
-      <div className="tile-title"><span className="step">3</span><h2 id="shield-heading">🛡️ {t.title}</h2></div>
+    <div className="shield-body">
       <p className="muted">{t.sub}</p>
 
       <form className="link-bar" role="search" onSubmit={(event) => { event.preventDefault(); if (value.trim()) runCheck(); }}>
@@ -198,6 +170,6 @@ export default function LinkShield({ language = "en", speakEnabled = true }) {
           {notice && notice !== "…" && <p className="voice-notice" role="status">{notice}</p>}
         </div>
       )}
-    </section>
+    </div>
   );
 }

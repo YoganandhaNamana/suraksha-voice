@@ -49,3 +49,12 @@ Run the app locally, then use a Cloudflare quick tunnel (`cloudflared tunnel --u
 | `TTS_CACHE_DIR` | Where the live online voice caches audio. Defaults to the system temp folder. |
 
 The app works with none of them set.
+
+## Making sure a push reaches the live site (Render)
+
+1. The Render service must be connected through the **Git provider** (GitHub), not a pasted public URL. Public-URL services are deployed by hand only.
+2. After `git push`, open Render -> your service -> **Events**. A new deploy should appear within a minute, showing your commit.
+3. Check the version the live site is running: open `/api/v1/version`. It must show the same number as `APP_VERSION` in `backend/app/main.py`.
+4. The footer of the page also shows the version, and the page header has `<meta name="app-version">`.
+5. If an old tab is still open, a "new version is ready, Refresh" banner appears by itself.
+6. Optional: add `docs/verify-live.workflow.yml` to GitHub (instructions inside the file) to get a green tick or red cross after every push.
